@@ -22,6 +22,7 @@ import net.nekocurit.x19.data.entity.X19AuthenticationEntity.Companion.asX19Auth
 import net.nekocurit.x19.data.entity.X19LoginOtp
 import net.nekocurit.x19.data.entity.X19LoginOtp.Companion.asX19LoginOtp
 import net.nekocurit.utils.newPrivateHttpClient
+import net.nekocurit.x19.data.entity.X19AuthenticationFailedEntity
 import net.nekocurit.x19.extensions.toCookieWithUni
 
 class X19API(
@@ -80,7 +81,11 @@ class X19API(
     }
         .let { MCEncryptUtils.httpDecrypt(it.bodyAsBytes()) }
         .let { json.decodeFromString<ResponseX19Base>(it) }
-        .throwOnNotOk()
+        .throwOnNotOk { (val code, val message, val details) ->
+            runCatching { json.decodeFromString<X19AuthenticationFailedEntity>(details) }
+                .onSuccess { e -> throw e }
+                .onFailure { error("$message($code): $details") }
+        }
         .asX19AuthenticationEntity()
 
     /**
