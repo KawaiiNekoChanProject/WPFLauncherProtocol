@@ -11,7 +11,8 @@ import kotlin.time.Instant
  *
  * @param id 游戏标识
  * @param name 游戏名称
- * @param onlineCount 在线人数 接口以字符串形式返回
+ * @param totalDownload 总玩家数 (进入过服务器的玩家数量)
+ * @param online 当前在线玩家数量
  */
 @Serializable
 data class G79NetGame(
@@ -29,8 +30,6 @@ data class G79NetGame(
     val pictureUrls: List<String> = emptyList(),
     @SerialName("stars")
     val stars: Float = 0f,
-    @SerialName("online_num")
-    val onlineCount: String = "0",
     @SerialName("sort_description")
     val sortDescription: String = "",
     @SerialName("running_status")
@@ -40,7 +39,9 @@ data class G79NetGame(
     @SerialName("developer_id")
     val developerId: Int = 0,
     @SerialName("total_play_num")
-    val totalPlayCount: Long = 0,
+    val totalDownload: Long = 0L,
+    @SerialName("online_num")
+    val online: Long = 0L,
     @SerialName("create_time")
     @Serializable(with = InstantLongSSerializer::class)
     val createTime: Instant
