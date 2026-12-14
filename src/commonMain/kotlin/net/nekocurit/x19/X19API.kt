@@ -28,19 +28,36 @@ class X19API(
     val client: HttpClient,
 ) {
     companion object {
-        val internal: HttpClientConfig<*>.() -> Unit = {
+        fun newHttpClientInternal(version: String = "0.0.0.0"): HttpClientConfig<*>.() -> Unit = {
             install(ContentNegotiation) {
                 json(json, contentType = ContentType.Any)
             }
             defaultRequest {
-                userAgent("WPFLauncher/0.0.0.0")
+                userAgent("WPFLauncher/$version")
             }
         }
-        fun newInstance() = X19API(newPrivateHttpClient(internal))
+
+        /**
+         * 创建 X19 账号操作实例
+         *
+         * 建议优先使用 带`updater`参数版的`newInstance` 以避免网易未来基于 user-agent 风控
+         */
+        fun newInstance() = X19API(newPrivateHttpClient(newHttpClientInternal()))
+        suspend fun newInstance(updater: X19UpdaterAPI) = X19API(newPrivateHttpClient(newHttpClientInternal(updater.get().version)))
+        /**
+         * 创建 X19 账号操作实例
+         *
+         * 建议优先使用 带`updater`参数版的`newInstance` 以避免网易未来基于 user-agent 风控
+         */
         fun <T : HttpClientEngineConfig> newInstance(
             engine: HttpClientEngineFactory<T>,
             engineConfig: T.() -> Unit = { }
-        ) = X19API(newPrivateHttpClient(engine, engineConfig, internal))
+        ) = X19API(newPrivateHttpClient(engine, engineConfig, newHttpClientInternal()))
+        suspend fun <T : HttpClientEngineConfig> newInstance(
+            updater: X19UpdaterAPI,
+            engine: HttpClientEngineFactory<T>,
+            engineConfig: T.() -> Unit = { }
+        ) = X19API(newPrivateHttpClient(engine, engineConfig, newHttpClientInternal(updater.get().version)))
     }
 
     suspend fun uniCookie(cookie: AbstractMCCookie) = client.post("https://mgbsdk.matrix.netease.com/x19/sdk/uni_sauth") {

@@ -69,7 +69,7 @@ data class NetEaseBucketSession(
             val token = token.removePrefix("Policy ").split(":")
             require(token.size == 2) { "token 格式错误" }
 
-            return NetEaseBucketSession(newPrivateHttpClient(X19API.internal), token[0], token[1])
+            return NetEaseBucketSession(newPrivateHttpClient(X19API.newHttpClientInternal()), token[0], token[1])
         }
 
     }
