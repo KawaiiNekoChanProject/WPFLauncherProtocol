@@ -19,12 +19,12 @@ class X19UserAPI(
 ) {
 
     companion object {
-        fun newInstance(session: X19Session) = X19UserAPI(newPrivateHttpClient(X19API.internal), session)
+        fun newInstance(session: X19Session) = X19UserAPI(newPrivateHttpClient(X19API.newHttpClientInternal()), session)
         fun <T : HttpClientEngineConfig> newInstance(
             session: X19Session,
             engine: HttpClientEngineFactory<T>,
             engineConfig: T.() -> Unit = { }
-        ) = X19UserAPI(newPrivateHttpClient(engine, engineConfig, X19API.internal), session)
+        ) = X19UserAPI(newPrivateHttpClient(engine, engineConfig, X19API.newHttpClientInternal()), session)
     }
 
     /**

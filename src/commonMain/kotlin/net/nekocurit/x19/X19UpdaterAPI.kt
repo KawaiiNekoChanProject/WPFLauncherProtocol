@@ -9,6 +9,7 @@ import net.nekocurit.utils.json
 import net.nekocurit.x19.data.patch.LatestInfo
 import net.nekocurit.x19.data.patch.PatchInfo
 import net.nekocurit.utils.newPrivateHttpClient
+import net.nekocurit.x19.X19API.Companion.newHttpClientInternal
 import kotlin.time.Clock
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Instant
@@ -17,11 +18,11 @@ class X19UpdaterAPI(
     val client: HttpClient,
 ) {
     companion object {
-        fun newInstance() = X19UpdaterAPI(newPrivateHttpClient(X19API.internal))
+        fun newInstance() = X19UpdaterAPI(newPrivateHttpClient(newHttpClientInternal()))
         fun <T : HttpClientEngineConfig> newInstance(
             engine: HttpClientEngineFactory<T>,
             engineConfig: T.() -> Unit = { }
-        ) = X19UpdaterAPI(newPrivateHttpClient(engine, engineConfig, X19API.internal))
+        ) = X19UpdaterAPI(newPrivateHttpClient(engine, engineConfig, newHttpClientInternal()))
     }
 
     var cache = Pair(Instant.DISTANT_PAST, LatestInfo("", "", ""))
