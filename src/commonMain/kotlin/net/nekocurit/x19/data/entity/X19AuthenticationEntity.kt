@@ -22,7 +22,7 @@ data class X19AuthenticationEntity(
     @SerialName("hasGmail")
     val hasGmail: Boolean = false,
     @SerialName("is_register")
-    val isNew: Boolean = false,
+    val isNew: Boolean = false
 ) {
 
     fun toAccountAPI(client: HttpClient) = X19UserAPI(client, X19Session(this))
