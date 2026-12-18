@@ -49,6 +49,9 @@ data class X19ItemDetails(
     @SerialName("comment_id")
     val commentId: ULong? = null,
     val liked: Int? = null,
+    @SerialName("game_status")
+    @Serializable(with = X19ItemStatus.Serializer::class)
+    val status: X19ItemStatus
 ): X19AuthEntity() {
 
     val developer

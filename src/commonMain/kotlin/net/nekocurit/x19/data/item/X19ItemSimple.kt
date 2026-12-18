@@ -24,7 +24,10 @@ data class X19ItemSimple(
     @Serializable(with = InstantLongSSerializer::class)
     val publishAt: Instant,
     @SerialName("item_version")
-    val version: String
+    val version: String,
+    @SerialName("game_status")
+    @Serializable(with = X19ItemStatus.Serializer::class)
+    val status: X19ItemStatus
 ): X19AuthEntity() {
     suspend fun getFullDetails() = api.getItemDetails(id)
 }
